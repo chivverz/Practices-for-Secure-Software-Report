@@ -4,9 +4,8 @@ Portfolio submission for the **Artemis Financial Practices for Secure Software R
 
 ## Artifacts
 - **[Practices for Secure Software Report (`Project2.docx`)](Project2.docx)** — Completed report covering algorithm/cipher rationale, certificate generation, `/hash` checksum verification, HTTPS on port `8443`, secondary/functional testing, summary, and industry best practices.
-- **[Spring Boot Application (`SslServerApplication.java`)](src/main/java/com/snhu/sslserver/SslServerApplication.java)** — Entry point and `/hash` endpoint implementation.
-- **[SSL Configuration (`application.properties`)](src/main/resources/application.properties)** — Port `8443` and TLS/keystore properties.
-- **[Maven Build File (`pom.xml`)](pom.xml)** — Project dependencies and build configuration.
+- **[Spring Boot Application (`SslServerApplication.java`)](SslServerApplication.java)** — Entry point and `/hash` endpoint implementation.
+- **[SSL Configuration (`application.properties`)](application.properties)** — Port `8443` and TLS/keystore properties.
 
 ## Reflection
 
@@ -14,7 +13,7 @@ Portfolio submission for the **Artemis Financial Practices for Secure Software R
 Artemis Financial, a financial services firm, engaged to enhance transport security and data integrity for its Spring Boot app by enabling HTTPS/TLS on port 8443, implementing SHA-256 checksums at `/hash`, and assessing third-party dependency risks.
 
 ### What did you do well when you found your client’s software security vulnerabilities? Why is it important to code securely? What value does software security add to a company’s overall well-being?
-The report effectively pairs functional verification with dependency-checks instead of relying on HTTPS alone. The scan revealed HIGH and CRITICAL CVEs in outdated packages like Spring Boot 2.2.4.RELEASE, Spring Framework 5.2.3.RELEASE, Tomcat 9.0.30, jackson-databind 2.10.2, and snakeyaml 1.25. Secure coding is crucial as vulnerabilities in code or dependencies can expose sensitive financial data. Strong security safeguards customer trust, reduces incident costs, and ensures compliance.
+The report effectively pairs functional verification with dependency checks instead of relying on HTTPS alone. The scan revealed HIGH and CRITICAL CVEs in outdated packages like Spring Boot 2.2.4.RELEASE, Spring Framework 5.2.3.RELEASE, Tomcat 9.0.30, jackson-databind 2.10.2, and snakeyaml 1.25. Secure coding is crucial as vulnerabilities in code or dependencies can expose sensitive financial data. Strong security safeguards customer trust, reduces incident costs, and ensures compliance.
 
 ### Which part of the vulnerability assessment was challenging or helpful to you?
 The OWASP Dependency-Check summary was the most revealing, showing how an app can pass a local `/hash` test yet harbor many HIGH/CRITICAL vulnerabilities in core libraries. Balancing self-signed local browser warnings (`localhost:8443`) with production CA needs was another crucial insight.
